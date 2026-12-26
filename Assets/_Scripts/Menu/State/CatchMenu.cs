@@ -43,7 +43,7 @@ public class CatchMenu : BaseMenu
     void LeaveCatchMenu()
     {
         PlayerInventory inventory = FindAnyObjectByType<PlayerInventory>();
-        inventory.AddGold(fishRealValue);
+        inventory.AddGold(fishRealValue, false);
         inventory.SaveInventory();
         JumpBack();
         FishingMenu fishingMenu = FindAnyObjectByType<FishingMenu>();

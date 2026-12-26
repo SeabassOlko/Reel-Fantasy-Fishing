@@ -52,6 +52,7 @@ public class RewardedAdsButton : MonoBehaviour, IUnityAdsLoadListener, IUnityAds
         {
             Debug.Log("Unity Ads Rewarded Ad Completed");
             // Grant a reward.
+            FindAnyObjectByType<PlayerInventory>().AddGold(60, true);
         }
     }
 

@@ -147,13 +147,16 @@ public class PlayerInventory : MonoBehaviour
             return false;
     }
 
-    public void AddGold(int amount)
+    public void AddGold(int amount, bool reward)
     {
         gold += amount;
-        totalGold += amount;
-        if (totalGold > LoadSaveManager.Instance.gameData.highScores.highestGoldAmount)
+        if (!reward)
         {
-            LoadSaveManager.Instance.gameData.highScores.highestGoldAmount = totalGold;
+            totalGold += amount;
+            if (totalGold > LoadSaveManager.Instance.gameData.highScores.highestGoldAmount)
+            {
+                LoadSaveManager.Instance.gameData.highScores.highestGoldAmount = totalGold;
+            }
         }
         //Save inventory will also save highscore changes
         SaveInventory();

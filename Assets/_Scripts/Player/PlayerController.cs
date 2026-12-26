@@ -90,7 +90,6 @@ public class PlayerController : MonoBehaviour
 
     public void ReelCheck(Vector3 touchPos)
     {
-        Debug.Log("ReelCheckCalled");
         if (!firstReel && ReelAreaCheck(touchPos))
         {
             firstReel = true;
@@ -103,7 +102,6 @@ public class PlayerController : MonoBehaviour
             {
                 if (touchPos.x > firstFingerPos.x || touchPos.y < firstFingerPos.y)
                 {
-                    Debug.Log("Top right quad");
                     bobberSliderController.AddProgress(reelSpeed * Time.deltaTime);
                 }
             }
@@ -112,7 +110,6 @@ public class PlayerController : MonoBehaviour
             {
                 if (touchPos.x > firstFingerPos.x || touchPos.y > firstFingerPos.y)
                 {
-                    Debug.Log("top left quad");
                     bobberSliderController.AddProgress(reelSpeed * Time.deltaTime);
                 }
             }
@@ -121,7 +118,6 @@ public class PlayerController : MonoBehaviour
             {
                 if (touchPos.x < firstFingerPos.x || touchPos.y > firstFingerPos.y)
                 {
-                    Debug.Log("bottom left quad");
                     bobberSliderController.AddProgress(reelSpeed * Time.deltaTime);
                 }
             }
@@ -129,8 +125,7 @@ public class PlayerController : MonoBehaviour
             if (firstFingerPos.y < -3 && firstFingerPos.x > 0)
             {
                 if (touchPos.x < firstFingerPos.x || touchPos.y < firstFingerPos.y)
-                {
-                    Debug.Log("bottom right quad");
+                { 
                     bobberSliderController.AddProgress(reelSpeed * Time.deltaTime);
                 }
             }

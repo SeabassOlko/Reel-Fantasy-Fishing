@@ -18,10 +18,8 @@ public class AdsInitializer : MonoBehaviour, IUnityAdsInitializationListener
         while (Application.internetReachability.Equals(NetworkReachability.NotReachable))
         {
             if (i > 500000) break;
-            Debug.Log("Still checking internet");
             i++;
         }
-        Debug.Log($"{Application.internetReachability} // Unity App internet Connection");
     }
 
     public void InitializeAds()
@@ -39,11 +37,8 @@ public class AdsInitializer : MonoBehaviour, IUnityAdsInitializationListener
 
             currentTime += Time.deltaTime;
 
-            Debug.Log("Checking for internet");
-
             if (request.error == null)
             {
-                Debug.Log("Internet Found");
                 checkingInternet = false;
                 InitializeAds();
             }
